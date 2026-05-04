@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer and Countdown</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f13;
+            --panel-bg: #1a1a24;
+            --display-bg: #e8eaf6;
+            --display-border: #9fa8da;
+            --display-shadow: #3949ab44;
+            --time-color: #111;
+            --ms-color: #555;
+            --btn-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        h1 {
+            color: #c5cae9;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+            opacity: 0.7;
+        }
+
+        .stopwatch-wrapper {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 40px 48px 44px;
+            box-shadow: 0 8px 48px #00000088;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        /* ── Display ── */
+        .display {
+            background: var(--display-bg);
+            border: 2.5px solid var(--display-border);
+            border-radius: 14px;
+            box-shadow: 0 4px 24px var(--display-shadow), inset 0 1px 0 #ffffffaa;
+            padding: 18px 28px 14px;
+            min-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .time-main {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 5rem;
+            color: var(--time-color);
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .time-ms {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem; /* 1/5 of 5rem */
+            color: var(--ms-color);
+            letter-spacing: 0.08em;
+            text-align: right;
+            margin-top: 6px;
+            padding-right: 2px;
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px 0;
+            border: none;
+            border-radius: var(--btn-radius);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #fff;
+            cursor: pointer;
+            transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
+            box-shadow: 0 4px 16px #0005;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 6px #0004;
+        }
+
+        .btn:hover {
+            filter: brightness(1.15);
+        }
+
+        /* Start state: green */
+        #btnStart {
+            background: #2e7d32;
+        }
+
+        /* Pause state (running): same green but label changes — handled in JS */
+        #btnStart.state-pause {
+            background: #388e3c;
+        }
+
+        /* Continue state: blue gradient bottom→top */
+        #btnStart.state-continue {
+            background: linear-gradient(to top, #1565c0, #42a5f5);
+        }
+
+        /* Clear button: red */
+        #btnClear {
+            background: #e53935;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stopwatch</h1>
+
+    <div class="stopwatch-wrapper">
+        <div class="display">
+            <div class="time-main" id="timeMain">00:00:00</div>
+            <div class="time-ms" id="timeMs">000</div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn" id="btnStart">Start</button>
+            <button class="btn" id="btnClear">Clear</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
